@@ -11,3 +11,6 @@ export function hasFinal(word: string): boolean {
 
 export const neun = (w: string) => `${w}${hasFinal(w) ? "은" : "는"}`;
 export const eul = (w: string) => `${w}${hasFinal(w) ? "을" : "를"}`;
+/** 단어 뒤에 붙일 조사만 돌려줍니다. 링크 같은 요소 뒤에 조사를 따로 붙일 때 씁니다. */
+export const neunOf = (w: string) => (hasFinal(w) ? "은" : "는");
+export const ragoOf = (w: string) => (hasFinal(w) ? "이라고" : "라고");

@@ -50,3 +50,18 @@ export function aiResume(game: Game, ai: number) {
     firm: answered.filter((r) => r.percent >= 80),
   };
 }
+
+/**
+ * 이번 측정에서 드러난 것: AI끼리 답이 가장 크게 갈린 질문과, 모두 같은 답을 낸 질문.
+ * 답한 AI가 두 명 이상인 질문만 봅니다.
+ */
+export function findings(game: Game) {
+  const rows = game.topics
+    .map((topic) => ({ topic, ...questionRecord(game, topic) }))
+    .filter((r) => r.answered >= 2);
+  const mostSplit = [...rows].sort((a, b) => b.split - a.split || b.answered - a.answered)[0] ?? null;
+  const agreed = rows
+    .filter((r) => r.split === 1)
+    .map((r) => ({ ...r, brand: r.lines.find((l) => l.brand)!.brand! }));
+  return { mostSplit: mostSplit && mostSplit.split > 1 ? mostSplit : null, agreed };
+}

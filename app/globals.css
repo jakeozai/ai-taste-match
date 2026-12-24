@@ -196,3 +196,5 @@ h2:focus { outline: none; }
 .loading .slow { margin-top: 1rem; opacity: 0; animation: reveal 0.3s 6s ease-out forwards; }
 @keyframes reveal { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .loading .slow { opacity: 1; } }
+.found li { line-height: 1.5; }
+.after .next { margin-top: 1rem; }

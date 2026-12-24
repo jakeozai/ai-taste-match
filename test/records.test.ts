@@ -51,3 +51,18 @@ describe("주소", () => {
     expect(brandUrl("bbq")).toBe("https://www.genrank.com/ko-kr/e/bbq");
   });
 });
+
+import { findings } from "../lib/records";
+import { neunOf, ragoOf } from "../lib/josa";
+
+describe("이번 측정에서 드러난 것", () => {
+  it("가장 크게 갈린 질문은 갈래 수가 가장 많고, '모두 같은 답'은 정말 한 갈래다", () => {
+    const f = findings(game);
+    const max = Math.max(...game.topics.map((t) => questionRecord(game, t).split));
+    if (f.mostSplit) expect(f.mostSplit.split).toBe(max);
+    for (const r of f.agreed) expect(r.split).toBe(1);
+  });
+  it("조사를 받침에 맞게 고른다", () => {
+    expect([neunOf("치킨"), neunOf("커피"), ragoOf("달빛통닭"), ragoOf("새벽다방"), ragoOf("커피")]).toEqual(["은", "는", "이라고", "이라고", "라고"]);
+  });
+});

@@ -3,7 +3,7 @@ import { agreements, lastMistake, type Game, type State } from "@/lib/engine";
 import { eul, neun } from "@/lib/josa";
 import type { SourceShare } from "@/lib/sources";
 import Link from "next/link";
-import { questionPath } from "@/lib/links";
+import { aiPath, questionPath } from "@/lib/links";
 import { Crew } from "./Crew";
 import { BrandName, SourceLine } from "./Source";
 
@@ -99,6 +99,9 @@ export function Notice({ game, state, faces, date, period, live, sources, childr
           })}
         </ul>
         <SourceLine live={live} week={period} />
+        <p className="next">
+          <Link href={aiPath(game.ais[winner].id)}>{hero} 이력서 보기</Link>: 오늘 안 물어본 분야에서는 뭐라고 답하는지 미리 볼 수 있습니다.
+        </p>
       </section>
 
       {sources.length > 0 && (
