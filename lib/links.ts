@@ -13,3 +13,7 @@ export const aiSlug = (modelId: string) =>
 
 export const questionPath = (topicId: string) => `/q/${topicId}`;
 export const aiPath = (modelId: string) => `/ai/${aiSlug(modelId)}`;
+
+/** 브랜드 주소용 이름: GenRank slug가 있으면 그것을, 가상 데이터면 게임 코드를 씁니다. */
+export const brandKey = (brand: { slug?: string; code: string }) => brand.slug ?? brand.code;
+export const brandPath = (brand: { slug?: string; code: string }) => `/b/${encodeURIComponent(brandKey(brand))}`;

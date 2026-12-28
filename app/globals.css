@@ -198,3 +198,6 @@ h2:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) { .loading .slow { opacity: 1; } }
 .found li { line-height: 1.5; }
 .after .next { margin-top: 1rem; }
+.links.inline { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.after h2.gap { margin-top: 2rem; }
+.who-said { display: grid; gap: 0.125rem; }

@@ -66,3 +66,17 @@ describe("이번 측정에서 드러난 것", () => {
     expect([neunOf("치킨"), neunOf("커피"), ragoOf("달빛통닭"), ragoOf("새벽다방"), ragoOf("커피")]).toEqual(["은", "는", "이라고", "이라고", "라고"]);
   });
 });
+
+import { brandRecords } from "../lib/records";
+import { brandKey } from "../lib/links";
+
+describe("브랜드 기록", () => {
+  it("모든 대표 답이 정확히 한 브랜드 기록에 들어가고, 주소용 이름이 겹치지 않는다", () => {
+    const recs = brandRecords(game);
+    const total = recs.reduce((n, r) => n + r.rows.reduce((m, row) => m + row.lines.length, 0), 0);
+    const answered = game.topics.reduce((n, t) => n + t.answer.filter((a) => a >= 0).length, 0);
+    expect(total).toBe(answered);
+    expect(new Set(recs.map((r) => brandKey(r.brand))).size).toBe(recs.length);
+    for (const r of recs) for (const row of r.rows) for (const l of row.lines) expect(l.brand!.code).toBe(r.brand.code);
+  });
+});

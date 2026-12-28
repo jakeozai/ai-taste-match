@@ -1,8 +1,8 @@
 import "server-only";
 import { getDataset } from "./data";
 import { buildGame } from "./game";
-import { aiSlug } from "./links";
-import { aiResume, questionRecord } from "./records";
+import { aiSlug, brandKey } from "./links";
+import { aiResume, brandRecords, questionRecord } from "./records";
 import { shortWeek } from "./site";
 import { TOPIC_SPECS } from "./topics";
 
@@ -28,4 +28,12 @@ export async function loadAi(slug: string) {
   const index = b.game.ais.findIndex((a) => aiSlug(a.id) === slug);
   if (index < 0) return null;
   return { ...b, index, ai: b.game.ais[index], resume: aiResume(b.game, index) };
+}
+
+/** 브랜드 기록(/b/[id]). 이번 주 어느 AI의 대표 답에도 없는 브랜드면 null */
+export async function loadBrand(id: string) {
+  const b = await base();
+  const record = brandRecords(b.game).find((r) => brandKey(r.brand) === id);
+  if (!record) return null;
+  return { ...b, record };
 }

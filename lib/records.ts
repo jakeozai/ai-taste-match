@@ -65,3 +65,28 @@ export function findings(game: Game) {
     .map((r) => ({ ...r, brand: r.lines.find((l) => l.brand)!.brand! }));
   return { mostSplit: mostSplit && mostSplit.split > 1 ? mostSplit : null, agreed };
 }
+
+export type BrandRecord = {
+  brand: GameBrand;
+  /** 이 브랜드를 대표 답으로 낸 질문과 AI */
+  rows: { topic: GameTopic; lines: AnswerLine[] }[];
+};
+
+/** 브랜드 기록: 어떤 질문에서 어떤 AI가 이 브랜드를 가장 자주 말했는지 */
+export function brandRecords(game: Game): BrandRecord[] {
+  const map = new Map<string, BrandRecord>();
+  for (const topic of game.topics) {
+    game.ais.forEach((_, ai) => {
+      const line = lineOf(topic, ai);
+      if (!line.brand) return;
+      const key = line.brand.slug ?? line.brand.code;
+      const rec = map.get(key) ?? { brand: line.brand, rows: [] };
+      let row = rec.rows.find((r) => r.topic.key === topic.key);
+      if (!row) rec.rows.push((row = { topic, lines: [] }));
+      row.lines.push(line);
+      map.set(key, rec);
+    });
+  }
+  const aiCount = (r: BrandRecord) => r.rows.reduce((n, row) => n + row.lines.length, 0);
+  return [...map.values()].sort((a, b) => aiCount(b) - aiCount(a) || a.brand.name.localeCompare(b.brand.name, "ko"));
+}

@@ -8,6 +8,7 @@ const config: NextConfig = {
     "/r/[code]/opengraph-image": fonts,
     "/q/[id]/opengraph-image": fonts,
     "/ai/[id]/opengraph-image": fonts,
+    "/b/[id]/opengraph-image": fonts,
   },
 };
 

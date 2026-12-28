@@ -4,9 +4,9 @@ import { Footer } from "@/components/Footer";
 import { getDataset } from "@/lib/data";
 import { buildGame, weekStamp } from "@/lib/game";
 import { BrandName, SourceLine } from "@/components/Source";
-import { aiPath, questionPath } from "@/lib/links";
+import { aiPath, brandPath, questionPath } from "@/lib/links";
 import { neunOf, ragoOf } from "@/lib/josa";
-import { findings } from "@/lib/records";
+import { brandRecords, findings } from "@/lib/records";
 import { LEDE, shortWeek, TITLE } from "@/lib/site";
 import { Play } from "./play";
 
@@ -19,6 +19,7 @@ export default async function Home() {
   const period = shortWeek(data.fromWeek, data.toWeek);
   const live = !data.sample;
   const found = findings(game);
+  const brands = brandRecords(game);
   return (
     <div className="page">
       <main>
@@ -67,6 +68,15 @@ export default async function Home() {
             {game.ais.map((a) => (
               <li key={a.id}>
                 <Link href={aiPath(a.id)}>{a.name}</Link>
+              </li>
+            ))}
+          </ul>
+          <h2>브랜드 기록</h2>
+          <p>AI가 대표 답으로 낸 브랜드 {brands.length}개입니다.</p>
+          <ul className="links inline">
+            {brands.map((r) => (
+              <li key={r.brand.code}>
+                <Link href={brandPath(r.brand)}>{r.brand.name}</Link>
               </li>
             ))}
           </ul>

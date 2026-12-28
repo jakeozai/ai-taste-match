@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer } from "@/components/Footer";
 import { BrandName, SourceLine } from "@/components/Source";
-import { aiPath, questionPath } from "@/lib/links";
+import { aiPath, brandPath, questionPath } from "@/lib/links";
 import { loadQuestion } from "@/lib/pages";
 
 export const revalidate = 21600;
@@ -69,7 +69,15 @@ export default async function Question({ params }: Props) {
         </div>
 
         <section className="after">
-          <h2>다른 질문의 면접 기록</h2>
+          <h2>이 질문에 나온 브랜드 기록</h2>
+          <ul className="links">
+            {topic.brands.map((b) => (
+              <li key={b.code}>
+                <Link href={brandPath(b)}>{b.name}</Link>
+              </li>
+            ))}
+          </ul>
+          <h2 className="gap">다른 질문의 면접 기록</h2>
           <ul className="links">
             {game.topics
               .filter((t) => t.id !== topic.id)
